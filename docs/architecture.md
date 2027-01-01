@@ -81,7 +81,7 @@ PROPOSED. Each phase needs the project owner's approval.
 | Phase | Work | Entry condition |
 |---|---|---|
 | 0 | Specification | In progress |
-| 1 | V1 engine, all seven operators, V1 test vectors | Q-V1-1 to Q-V1-6 answered |
+| 1 | V1 engine, all seven operators, V1 test vectors | Q-V1-1 to Q-V1-8 answered |
 | 2 | V2 engine, nine operators, compatibility tests | Q-V2-1 to Q-V2-8 answered |
 | 3 | Lean model and proofs | V1 definitions; V2 definitions for V2 proofs |
 | 4 | Solana settlement | Q-S-1 to Q-S-5 answered |

@@ -11,6 +11,8 @@ Rules for both versions. Labels are defined in [../README.md](../README.md).
 - Transformation logic is separate from Solana settlement.
 - Authorization is explicit.
 
+The V1 state transition and its arithmetic validation requirements are in [v1.md, section 2](v1.md#2-state-transition).
+
 Floor rounding is CONFIRMED for V1. For V2 it is OPEN (Q-V2-7).
 
 ## Derived
