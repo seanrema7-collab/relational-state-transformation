@@ -1,0 +1,13 @@
+[package]
+name = "rst-core"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic mathematical engine for Relational State Transformation"
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1.12.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.158"
