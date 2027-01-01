@@ -2,7 +2,7 @@
 
 Lean 4 formalisation of the V1 mathematics in [docs/spec/v1.md](../docs/spec/v1.md).
 
-**Status: in progress.** The mathematical theorems T1–T12 are proved. The engine model, its error handling and the comparison with the Rust engine are not started.
+**Status: in progress.** The mathematical theorems T1–T12 and the engine model theorems E1–E4 are proved. The engine model has not been compared with the Rust engine, so **the Rust engine must not be described as formally verified**.
 
 | Module | Contents | Status |
 |---|---|---|
@@ -12,7 +12,10 @@ Lean 4 formalisation of the V1 mathematics in [docs/spec/v1.md](../docs/spec/v1.
 | `RstV1/Pipeline.lean` | T3, T7, T12: sequences of steps | Proved |
 | `RstV1/Transition.lean` | T4–T6, T12: conservation and balance bounds | Proved |
 | `RstV1/Examples.lean` | T8, T9, T11: concrete examples | Proved |
-| `RstV1/Engine.lean`, `RstV1/Refinement.lean` | E1–E4: executable model and its agreement with the Spec | Planned |
+| `RstV1/Engine.lean` | Executable model of the engine, described in [ENGINE.md](ENGINE.md) | Written |
+| `RstV1/Refinement.lean` | E1–E4: agreement with the Spec and the error catalogue | Proved |
+| `RstV1/EngineExamples.lean` | Engine results for valid, invalid and corrupted input | Proved |
+| `CatalogueCheck.lean` | Compares the model's errors with `docs/spec/v1-errors.json` | Test, passes |
 | `Oracle.lean` | Shared reference vectors | Planned |
 | `Audit.lean` | Axioms used by every theorem | Planned |
 
@@ -45,6 +48,22 @@ cd formal
 lake build --wfail
 ```
 
+## Engine model theorems
+
+| ID | Theorem | Result | Conditions used |
+|---|---|---|---|
+| E1 | `scale_product_fits`, `scale_product_exact` | `q × p` fits in `u128`, and the checked product is exact | None |
+| E1 | `scale_exact` | `scale` succeeds with exactly `floor(q × p / 10000)` | `p ≤ 10000` |
+| E2 | `execute_exact`, `transform_exact` | Execution succeeds; the closing state, `q` and the whole trace equal the Spec | `ValidInput` |
+| E3 | `execute_not_internal` | Errors 9001–9004 are never returned | None |
+| E4 | `execute_error_iff`, `transform_error_iff` | Execution fails with `e` exactly when `Rejects` requires `e` | None |
+| E4 | `new_error_iff` | Creating a rule fails with `e` exactly when stages 1 and 2 require `e` | None |
+| | `execute_ok_iff` | Execution succeeds exactly when the input is valid | None |
+| | `new_steps` | A created rule keeps its steps exactly as declared, in order | Creation succeeded |
+| | `execute_trace_length` | A trace has one value more than the number of steps, and at most nine | Execution succeeded |
+
+`ValidInput` combines the Spec's `ValidRule`, `ValidState` and `ValidDebit`. `Rejects` states which error the approved catalogue and its precedence require. It is worth reviewing, because E4 is only as good as that statement.
+
 ## Assumptions about inputs
 
 Later theorems may assume only these conditions, defined at the end of `Spec.lean`:
@@ -61,13 +80,14 @@ None of them mentions a pipeline value or a closing balance. Each theorem should
 
 The Spec also gives results for invalid inputs, because Lean functions must be defined everywhere. Those results have no meaning in RST. They can be negative or out of range, which is why the theorems are not true by construction.
 
-**The engine model must enforce `ValidRule`, `ValidState` and `ValidDebit`**, and return the appropriate error from [v1-errors.md](../docs/spec/v1-errors.md) for an invalid input instead of a result.
+**The engine model enforces `ValidRule`, `ValidState` and `ValidDebit`**, and returns the appropriate error from [v1-errors.md](../docs/spec/v1-errors.md) for an invalid input instead of a result. E4 proves this.
 
 ## Trusted foundations
 
 The proofs cannot establish the following, so they have to be trusted:
 
 - `Spec.lean` states the intended formulas. This is why it is reviewed separately.
+- `Rejects` and `StepFault` in `Refinement.lean` state the approved error rules.
 - Lean's kernel, which checks every proof.
 - Lean's standard axioms: `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -75,7 +95,7 @@ Not allowed: `sorry`, custom axioms, `native_decide`, or anything else that adds
 
 ## Scope
 
-The proofs are about this model, not about the Rust engine.
+The proofs are about the Lean Spec and the Lean engine model, not about the Rust engine. The model was written by reading the Rust code, and that correspondence is not proved.
 
 The model works with three numbers. It does not represent, and the proofs do not resolve, these separate protocol and settlement requirements:
 

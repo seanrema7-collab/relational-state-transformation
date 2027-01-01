@@ -43,7 +43,9 @@ Because the underlying types wrap around, a missing or wrong check would give a 
 - The Rust operations listed above behave as their documentation says.
 - The Lean description matches the Rust code. This has been checked only by reading both.
 
-## What is to be proved
+## What is proved
+
+All four are proved in `RstV1/Refinement.lean`.
 
 | ID | Statement |
 |---|---|
