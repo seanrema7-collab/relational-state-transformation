@@ -2,7 +2,7 @@
 
 What `RstV1/Engine.lean` models, and how. This was written before the model.
 
-The model is a hand-written Lean description of the Rust engine in `crates/rst-core/src/v1`. Lean does not read the Rust code. The proofs are about the model, and **the Rust engine is not formally verified**. Comparing the two by running both is a later stage.
+The model is a hand-written Lean description of the Rust engine in `crates/rst-core/src/v1`. Lean does not read the Rust code. The proofs are about the model, and **the Rust engine is not formally verified**. The two have been compared by running both: see [comparison/REPORT.md](comparison/REPORT.md).
 
 The model does not import `Spec.lean`. Only the proofs in `Refinement.lean` connect them.
 
@@ -41,7 +41,7 @@ Because the underlying types wrap around, a missing or wrong check would give a 
 ## Assumptions
 
 - The Rust operations listed above behave as their documentation says.
-- The Lean description matches the Rust code. This has been checked only by reading both.
+- The Lean description matches the Rust code. This has been checked by reading both and by testing, not by proof.
 
 ## What is proved
 

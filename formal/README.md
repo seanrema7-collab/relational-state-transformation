@@ -2,7 +2,7 @@
 
 Lean 4 formalisation of the V1 mathematics in [docs/spec/v1.md](../docs/spec/v1.md).
 
-**Status: in progress.** The mathematical theorems T1–T12 and the engine model theorems E1–E4 are proved. The engine model has not been compared with the Rust engine, so **the Rust engine must not be described as formally verified**.
+**Status: in progress.** The mathematical theorems T1–T12 and the engine model theorems E1–E4 are proved. The Rust engine has been compared with the engine model by testing, with no mismatches: see the [comparison report](comparison/REPORT.md). That is evidence, not proof, so **the Rust engine must not be described as formally verified**.
 
 | Module | Contents | Status |
 |---|---|---|
@@ -16,7 +16,7 @@ Lean 4 formalisation of the V1 mathematics in [docs/spec/v1.md](../docs/spec/v1.
 | `RstV1/Refinement.lean` | E1–E4: agreement with the Spec and the error catalogue | Proved |
 | `RstV1/EngineExamples.lean` | Engine results for valid, invalid and corrupted input | Proved |
 | `CatalogueCheck.lean` | Compares the model's errors with `docs/spec/v1-errors.json` | Test, passes |
-| `Oracle.lean` | Shared reference vectors | Planned |
+| `CompareRunner.lean`, `comparison/` | Compares the engine model with the Rust engine, including the shared vectors | Test, passes |
 | `Audit.lean` | Axioms used by every theorem | Planned |
 
 ## Main theorems
@@ -95,7 +95,7 @@ Not allowed: `sorry`, custom axioms, `native_decide`, or anything else that adds
 
 ## Scope
 
-The proofs are about the Lean Spec and the Lean engine model, not about the Rust engine. The model was written by reading the Rust code, and that correspondence is not proved.
+The proofs are about the Lean Spec and the Lean engine model, not about the Rust engine. The model was written by reading the Rust code, and that correspondence is tested but not proved.
 
 The model works with three numbers. It does not represent, and the proofs do not resolve, these separate protocol and settlement requirements:
 

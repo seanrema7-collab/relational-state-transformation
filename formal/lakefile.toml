@@ -7,3 +7,7 @@ name = "RstV1"
 
 [[lean_lib]]
 name = "CatalogueCheck"
+
+[[lean_exe]]
+name = "compare-runner"
+root = "CompareRunner"
