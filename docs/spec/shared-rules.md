@@ -10,6 +10,8 @@ Rules for both versions. Labels are defined in [../README.md](../README.md).
 - The Rust engine is the shared mathematical execution layer.
 - Transformation logic is separate from Solana settlement.
 - Authorization is explicit.
+- **Checked arithmetic:** all arithmetic explicitly detects overflow and underflow and returns a deterministic error.
+- **Failure atomicity:** a failed transformation does not produce or expose partially applied state. The engine returns an error without mutating the original state.
 
 The V1 state transition and its arithmetic validation requirements are in [v1.md, section 2](v1.md#2-state-transition).
 
@@ -17,6 +19,7 @@ Floor rounding is CONFIRMED for V1. For V2 it is OPEN (Q-V2-7).
 
 ## Derived
 
+- **The order of checks is part of the specification.** If an input fails more than one check, the error is deterministic only if the order is fixed. The order itself is OPEN (Q-N-4).
 - **No floating point** in the calculation of any amount.
 - **Same inputs, same outputs.** The engine cannot read a clock, random source, network or account itself. Anything that affects a result must be an explicit input.
 - **Rounding cannot destroy value.** When division rounds down, the leftover base units must still belong to a defined balance, or conservation fails. In V2 they reach the final recipient through the remainder. In V1 their destination is OPEN (Q-V1-4).
@@ -34,8 +37,8 @@ Divide 100 base units by 3, rounding down: 33
 ## Proposed
 
 - Store amounts as `u64` and use `u128` for intermediate products. A `u64 × u64` product always fits in `u128`.
-- Return an error on overflow, underflow and division by zero. Never wrap or silently clamp, unless an operator's definition says so.
-- Make execution all-or-nothing: an error produces no partial result.
+- Return an error on division by zero.
+- Never silently clamp a result, unless an operator's definition says so.
 - Write amounts in JSON as decimal strings, because JavaScript numbers cannot represent every integer above 2^53.
 - Define one canonical binary encoding for rules, and compute any hash or signature over that encoding, not over JSON.
 

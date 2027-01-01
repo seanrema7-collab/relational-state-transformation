@@ -1,6 +1,6 @@
 # Threat model
 
-Initial version. Labels are defined in [README.md](README.md). Every control here is PROPOSED, and the settlement design it depends on is OPEN (Q-S-1 to Q-S-5 in [spec/open-questions.md](spec/open-questions.md)).
+Initial version. Labels are defined in [README.md](README.md). Every control here is PROPOSED unless marked otherwise, and the settlement design it depends on is OPEN (Q-S-1 to Q-S-5 in [spec/open-questions.md](spec/open-questions.md)).
 
 ## What must be protected
 
@@ -12,7 +12,8 @@ Initial version. Labels are defined in [README.md](README.md). Every control her
 
 | Risk | Control |
 |---|---|
-| Overflow or underflow | Checked arithmetic; tests at 0, 1 and `u64::MAX` |
+| Overflow or underflow | CONFIRMED: checked arithmetic with deterministic errors. PROPOSED: tests at 0, 1 and `u64::MAX` |
+| A failure leaves partly changed balances | CONFIRMED: failure atomicity in the engine |
 | Rounding creates or loses value | Exact conservation check on every execution |
 | V2 work changes V1 results | Frozen V1 test vectors |
 | Implementations disagree | One Rust engine; comparison with the Lean model |
