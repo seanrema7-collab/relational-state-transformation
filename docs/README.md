@@ -9,6 +9,7 @@
 | V1 test vectors | [`tests/vectors/v1`](../tests/vectors/v1/README.md) | 334 inputs with expected results |
 | V1 Lean model and proofs | [`formal/`](../formal/README.md) | Proved and audited (Phase 2, accepted) |
 | Lean and Rust comparison | [`formal/comparison`](../formal/comparison/REPORT.md) | No mismatches in the cases tested |
+| Two-of-three administrator test | [`tests/simulations/admin-threshold`](../tests/simulations/admin-threshold/README.md) | Four actions of deployed programs, tested in local simulation |
 | V2, command-line tool, SDK, Rule Studio, Solana settlement | | Not started |
 
 The Rust engine and the Lean model are separate things:
@@ -18,6 +19,22 @@ The Rust engine and the Lean model are separate things:
 
 The proofs are about the Lean model. The Rust engine is linked to it by testing, which is evidence and not proof, so **the Rust engine is not formally verified**.
 
+## Guides
+
+For an introduction, start with the [project README](../README.md).
+
+| Guide | Contents |
+|---|---|
+| [overview.md](overview.md) | Architecture overview and component inventory |
+| [mathematics.md](mathematics.md) | Introduction to the mathematics |
+| [formal-verification.md](formal-verification.md) | What is proved, tested and trusted |
+| [evidence-register.md](evidence-register.md) | The evidence for every significant claim |
+| [status.md](status.md) | Status and roadmap |
+| [licensing.md](licensing.md) | Licensing status and third-party material |
+| [components/](components) | One document for each component |
+
+The guides explain. The documents below specify, and are correct if the two differ.
+
 ## Documents
 
 | Document | Contents |
@@ -25,6 +42,7 @@ The proofs are about the Lean model. The Rust engine is linked to it by testing,
 | [spec/v1.md](spec/v1.md) | V1: state transition, pipeline and the seven operator definitions |
 | [spec/v2.md](spec/v2.md) | V2: one payer, 2–8 recipients, nine operators |
 | [spec/v2-recovery.md](spec/v2-recovery.md) | V2: partial historical material, and every remaining unknown |
+| [spec/v2-comparison.md](spec/v2-comparison.md) | **Research, not a specification.** V2 rules published on rst.codes, compared with the recovered material and V1. Author unknown, not adopted |
 | [spec/v1-errors.md](spec/v1-errors.md) | V1 error identifiers, codes and compatibility rules |
 | [spec/shared-rules.md](spec/shared-rules.md) | Arithmetic, determinism and conservation rules for both versions |
 | [spec/open-questions.md](spec/open-questions.md) | Every missing specification, and what it blocks |

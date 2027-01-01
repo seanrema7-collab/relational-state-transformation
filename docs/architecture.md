@@ -59,7 +59,7 @@ V2 has up to nine participants: one payer and eight recipients. Its maximum numb
 
 ## Directory structure
 
-`docs/`, `crates/rst-core/` (V1 only), `formal/` (V1 only) and `tests/vectors/` (V1 only) exist. The rest is PROPOSED, for later phases:
+`docs/`, `crates/rst-core/` (V1 only), `formal/` (V1 only), `tests/vectors/` (V1 only) and `tests/simulations/` exist. The rest is PROPOSED, for later phases:
 
 ```
 docs/                     specification
@@ -72,6 +72,7 @@ packages/sdk/             TypeScript SDK
 apps/rule-studio/         Rule Studio
 formal/                   Lean model and proofs
 tests/vectors/            shared expected results for v1 and v2
+tests/simulations/        local simulations of deployed programs
 ```
 
 ## Roadmap
