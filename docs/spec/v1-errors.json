@@ -1,0 +1,17 @@
+{
+  "catalogue": "rst-v1-errors",
+  "version": 1,
+  "errors": [
+    { "id": "RST_V1_STEP_COUNT_OUT_OF_RANGE", "code": 1001, "stage": 1, "stepIndex": "never", "meaning": "The rule does not have between 1 and 8 steps." },
+    { "id": "RST_V1_PARAMETER_MISSING", "code": 2001, "stage": 2, "stepIndex": "always", "meaning": "An operator that requires a parameter has none." },
+    { "id": "RST_V1_PARAMETER_NOT_PERMITTED", "code": 2002, "stage": 2, "stepIndex": "always", "meaning": "A parameter was supplied to complement." },
+    { "id": "RST_V1_PARAMETER_OUT_OF_RANGE", "code": 2003, "stage": 2, "stepIndex": "always", "meaning": "A parameter is outside its operator's bounds." },
+    { "id": "RST_V1_BALANCE_SUM_OVERFLOW", "code": 3001, "stage": 3, "stepIndex": "never", "meaning": "a + b + c exceeds u64::MAX." },
+    { "id": "RST_V1_DEBIT_ZERO", "code": 4001, "stage": 4, "stepIndex": "never", "meaning": "d = 0." },
+    { "id": "RST_V1_DEBIT_EXCEEDS_BALANCE", "code": 5001, "stage": 5, "stepIndex": "never", "meaning": "d > a." },
+    { "id": "RST_V1_ARITHMETIC_OVERFLOW", "code": 9001, "stage": 6, "stepIndex": "sometimes", "meaning": "A calculated value exceeds u64::MAX. Indicates an implementation fault." },
+    { "id": "RST_V1_ARITHMETIC_UNDERFLOW", "code": 9002, "stage": 6, "stepIndex": "sometimes", "meaning": "An ordinary subtraction would be negative. Indicates an implementation fault." },
+    { "id": "RST_V1_ALLOCATION_OUT_OF_RANGE", "code": 9003, "stage": 6, "stepIndex": "sometimes", "meaning": "A pipeline value is outside 0 to d. Indicates an implementation fault." },
+    { "id": "RST_V1_CONSERVATION_VIOLATED", "code": 9004, "stage": 6, "stepIndex": "never", "meaning": "The closing balances do not have the same sum as the opening balances. Indicates an implementation fault." }
+  ]
+}
