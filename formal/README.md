@@ -2,7 +2,7 @@
 
 Lean 4 formalisation of the V1 mathematics in [docs/spec/v1.md](../docs/spec/v1.md).
 
-**Status: Phase 2 work complete, awaiting final review.** The mathematical theorems T1–T12 and O1, and the engine model theorems E1–E4, are proved. The Rust engine has been compared with the engine model by testing, with no mismatches: see the [comparison report](comparison/REPORT.md). That is evidence, not proof, so **the Rust engine must not be described as formally verified**.
+**Status: Phase 2 complete and accepted by the project owner.** The mathematical theorems T1–T12 and O1, and the engine model theorems E1–E4, are proved. The Rust engine has been compared with the engine model by testing, with no mismatches: see the [comparison report](comparison/REPORT.md). That is evidence, not proof, so **the Rust engine must not be described as formally verified**.
 
 | Module | Contents | Status |
 |---|---|---|

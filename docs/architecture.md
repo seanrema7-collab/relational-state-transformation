@@ -4,7 +4,7 @@ Labels are defined in [README.md](README.md).
 
 ## Components
 
-The components and their purposes are CONFIRMED. None exists in this repository yet.
+The components and their purposes are CONFIRMED. The V1 parts of the Rust engine, the Lean work and testing exist. The rest has not been started: see [Current status](README.md#current-status).
 
 | Component | Purpose |
 |---|---|
@@ -51,7 +51,7 @@ Rule Studio ──> TypeScript SDK ──> Rust engine (WASM) ──> preview, J
 
 DERIVED: a Lean proof applies to the Lean model, not automatically to the Rust code.
 
-PROPOSED: run the Lean model and the Rust engine on the same test inputs and require identical results. This is strong evidence of agreement, but not a proof about the Rust code.
+For V1, the Lean model and the Rust engine have been run on the same test inputs, with identical results: see the [comparison report](../formal/comparison/REPORT.md). This is strong evidence of agreement, but not a proof about the Rust code. PROPOSED: require the same for V2.
 
 ## Solana limits
 
@@ -59,7 +59,7 @@ V2 allows 56 steps and nine participants. Transaction size, account count and co
 
 ## Directory structure
 
-PROPOSED, for later phases:
+`docs/`, `crates/rst-core/` (V1 only), `formal/` (V1 only) and `tests/vectors/` (V1 only) exist. The rest is PROPOSED, for later phases:
 
 ```
 docs/                     specification
@@ -76,17 +76,17 @@ tests/vectors/            shared expected results for v1 and v2
 
 ## Roadmap
 
-PROPOSED. Each phase needs the project owner's approval.
+CONFIRMED: the numbering and scope of Phases 0 to 3. Phases 4 to 7 are PROPOSED. Each phase needs the project owner's explicit approval before it starts.
 
-CONFIRMED: Phase 1 must not start until the mathematical specification is sufficiently complete and the project owner has explicitly approved it.
+| Phase | Work | Entry condition | Status |
+|---|---|---|---|
+| 0 | Specification and repository foundations | | Accepted |
+| 1 | V1 Rust engine, all seven operators, V1 test vectors | V1 specification complete | Accepted |
+| 2 | V1 Lean formal verification, and comparison of the Lean engine model with the Rust engine | V1 definitions | Accepted |
+| 3 | V2 engine, nine operators, compatibility tests | Q-V2-1 to Q-V2-8 answered | Not started, not approved |
+| 4 | Solana settlement | Q-S-1 to Q-S-8 answered | Not started |
+| 5 | SDK and JSON verification | Engine and encoding stable | Not started |
+| 6 | Rule Studio | SDK stable | Not started |
+| 7 | Independent audit and release preparation | All components complete | Not started |
 
-| Phase | Work | Entry condition |
-|---|---|---|
-| 0 | Specification | In progress |
-| 1 | V1 engine, all seven operators, V1 test vectors | V1 specification complete; explicit approval still required |
-| 2 | V2 engine, nine operators, compatibility tests | Q-V2-1 to Q-V2-8 answered |
-| 3 | Lean model and proofs | V1 definitions; V2 definitions for V2 proofs |
-| 4 | Solana settlement | Q-S-1 to Q-S-8 answered |
-| 5 | SDK and JSON verification | Engine and encoding stable |
-| 6 | Rule Studio | SDK stable |
-| 7 | Independent audit and release preparation | All components complete |
+OPEN: which phase includes Lean proofs for V2. They need the V2 definitions first.
