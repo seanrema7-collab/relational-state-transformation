@@ -1,6 +1,8 @@
 # RST V1 error catalogue
 
-This document settles [Q-N-4](open-questions.md) for V1, as the project owner required when approving Phase 1. The Phase 0 documents are left as approved, so they still list Q-N-4 as open. V2 errors remain OPEN.
+This document resolves [Q-N-4](open-questions.md) for V1. V2 errors remain OPEN.
+
+CONFIRMED: the project owner approved the identifiers, codes, zero-based step numbering and compatibility rules below after Phase 1. They are design decisions, not historical V1 specifications.
 
 The canonical catalogue is [v1-errors.json](v1-errors.json). Every implementation, in any language, must use its identifiers and codes. If this document and the JSON file differ, the JSON file is correct.
 
@@ -32,8 +34,9 @@ Stage 6 covers the calculation itself and can be reached only after stages 1–5
 
 ## Rules for implementations
 
-- **Stability:** never rename, renumber or reuse an identifier or code. New errors get new values.
-- **Step index:** zero-based, so the first step is 0.
+- **Stability:** identifiers and codes are permanent. Never rename, renumber, reuse or redefine one, even if it is no longer used.
+- **Additions:** new errors get new identifiers and codes, and must preserve backward compatibility. An input that already has a defined result or error must keep it.
+- **Step index:** permanently zero-based, so the first step is 0.
 - **Identity:** two errors are the same if their identifier and step index match.
 - **Presentation is separate:** the engine returns an identifier and, where applicable, a step index. It does not return user-facing messages. Wording and translation belong to the application. `meaning` in the JSON file is a definition, not a message to display.
 - **Decoding is separate:** unknown operator names, malformed numbers and values outside `u64` cannot reach the engine. Errors for them belong to the future encoding layer and need their own identifiers.

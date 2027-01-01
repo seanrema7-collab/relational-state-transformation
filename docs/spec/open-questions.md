@@ -65,4 +65,4 @@ These do not block the mathematical engine.
 | Q-N-1 | Is there an existing JSON format to preserve? |
 | Q-N-2 | Which properties matter most for Lean proofs, beyond conservation? |
 | Q-N-3 | What license should the repository use? |
-| Q-N-4 | What are the error codes? If several steps have invalid parameters, which is reported? What validation order does V2 use? (Settled for V1: the order of the five main checks, DD-8.) |
+| Q-N-4 | What error identifiers, codes and validation order does V2 use? (Resolved for V1: see [v1-errors.md](v1-errors.md). The first invalid step is reported, and step numbers start at 0.) |
