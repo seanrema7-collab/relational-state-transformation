@@ -2,7 +2,7 @@
 
 Lean 4 formalisation of the V1 mathematics in [docs/spec/v1.md](../docs/spec/v1.md).
 
-**Status: in progress.** The mathematical theorems T1–T12 and the engine model theorems E1–E4 are proved. The Rust engine has been compared with the engine model by testing, with no mismatches: see the [comparison report](comparison/REPORT.md). That is evidence, not proof, so **the Rust engine must not be described as formally verified**.
+**Status: Phase 2 work complete, awaiting final review.** The mathematical theorems T1–T12 and O1, and the engine model theorems E1–E4, are proved. The Rust engine has been compared with the engine model by testing, with no mismatches: see the [comparison report](comparison/REPORT.md). That is evidence, not proof, so **the Rust engine must not be described as formally verified**.
 
 | Module | Contents | Status |
 |---|---|---|
@@ -12,6 +12,7 @@ Lean 4 formalisation of the V1 mathematics in [docs/spec/v1.md](../docs/spec/v1.
 | `RstV1/Pipeline.lean` | T3, T7, T12: sequences of steps | Proved |
 | `RstV1/Transition.lean` | T4–T6, T12: conservation and balance bounds | Proved |
 | `RstV1/Examples.lean` | T8, T9, T11: concrete examples | Proved |
+| `RstV1/Sensitivity.lean` | O1: effect of opening balances on `q` | Proved |
 | `RstV1/Engine.lean` | Executable model of the engine, described in [ENGINE.md](ENGINE.md) | Written |
 | `RstV1/Refinement.lean` | E1–E4: agreement with the Spec and the error catalogue | Proved |
 | `RstV1/EngineExamples.lean` | Engine results for valid, invalid and corrupted input | Proved |
@@ -34,6 +35,10 @@ Lean 4 formalisation of the V1 mathematics in [docs/spec/v1.md](../docs/spec/v1.
 | T10 | `fillTo_limits_b`, `reserveC_protects_c` | Balance limits immediately after each operator | None |
 | T11 | `apply_le_of_not_floor_or_complement`, `reserveC_can_be_undone`, `fillTo_can_be_undone` | Only `floor` and `complement` can increase `q`, and each can undo a limit | Valid parameter, `0 ≤ q`; concrete values |
 | T12 | `apply_zero`, `run_zero`, `transform_zero` | A zero debit would change nothing | Valid parameters |
+| O1 | `run_sensitivity_b`, `run_add_b` | If only B's opening balance changes, the final `q` changes by at most the same amount | `ValidRule` |
+| O1 | `run_sensitivity_c`, `run_add_c` | If only C's opening balance changes, the final `q` changes by at most the same amount | `ValidRule` |
+
+O1 measures the size of an effect. It does not show that a change in a recipient's balance is safe or harmless. The change can go in either direction, and the full amount can be reached.
 
 The condition `0 ≤ q ≤ d` in T2 describes the value *before* a step. T3 does not assume it: it starts from `q₀ = d` and applies T2 once per step.
 

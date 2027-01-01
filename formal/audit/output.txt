@@ -75,6 +75,23 @@ RstV1.Examples
   RstV1.Examples.debit_bound_is_needed: none
   RstV1.Examples.total_bound_is_needed: none
 
+RstV1.Sensitivity
+  RstV1.natAbs_le_iff: propext, Classical.choice, Quot.sound
+  RstV1.scale_gap: propext, Classical.choice, Quot.sound
+  RstV1.scale_difference: propext, Classical.choice, Quot.sound
+  RstV1.apply_sensitivity_b: propext, Classical.choice, Quot.sound
+  RstV1.runFrom_sensitivity_b: propext, Classical.choice, Quot.sound
+  RstV1.run_sensitivity_b: propext, Classical.choice, Quot.sound
+  RstV1.run_add_b: propext, Classical.choice, Quot.sound
+  RstV1.apply_sensitivity_c: propext, Classical.choice, Quot.sound
+  RstV1.runFrom_sensitivity_c: propext, Classical.choice, Quot.sound
+  RstV1.run_sensitivity_c: propext, Classical.choice, Quot.sound
+  RstV1.run_add_c: propext, Classical.choice, Quot.sound
+  RstV1.Examples.sensitivity_b_is_tight: none
+  RstV1.Examples.sensitivity_b_can_reverse: none
+  RstV1.Examples.sensitivity_c_is_tight: none
+  RstV1.Examples.sensitivity_needs_scale_bound: none
+
 RstV1.Refinement
   RstV1.Engine.ValidInput.denotes: propext, Classical.choice
   RstV1.Engine.ValidInput.rule: propext, Classical.choice
@@ -153,7 +170,7 @@ RstV1.EngineExamples
   RstV1.Engine.Examples.conservation_check_works: propext, Classical.choice
 
 Lean 4.37.1
-theorems: 137
-declarations checked, including generated ones: 1023
+theorems: 152
+declarations checked, including generated ones: 1067
 axioms used: propext, Classical.choice, Quot.sound
 problems: 0
