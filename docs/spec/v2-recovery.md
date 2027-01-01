@@ -143,7 +143,7 @@ All rows are OPEN.
 | U-17 | Whether a non-final recipient can have no steps | Q-V2-7 |
 | U-18 | Rounding rules | Q-V2-7 |
 | U-19 | Validation order and error codes | Q-N-4 |
-| U-23 | The maximum number of steps for each recipient and for a whole rule | Not yet listed |
+| U-23 | The maximum number of steps for each recipient and for a whole rule | Q-V2-9 |
 | U-24 | The execution model: whether a recipient's steps are ordered, and whether they run in sequence | Q-V2-7 |
 
 ### Scope

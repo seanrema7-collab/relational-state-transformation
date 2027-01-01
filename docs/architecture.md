@@ -83,7 +83,7 @@ CONFIRMED: the numbering and scope of Phases 0 to 3. Phases 4 to 7 are PROPOSED.
 | 0 | Specification and repository foundations | | Accepted |
 | 1 | V1 Rust engine, all seven operators, V1 test vectors | V1 specification complete | Accepted |
 | 2 | V1 Lean formal verification, and comparison of the Lean engine model with the Rust engine | V1 definitions | Accepted |
-| 3 | V2 engine, nine operators, compatibility tests | Q-V2-1 to Q-V2-8 answered | Not started, not approved |
+| 3 | V2 engine, nine operators, compatibility tests | Q-V2-1 to Q-V2-9 answered | Not started, not approved |
 | 4 | Solana settlement | Q-S-1 to Q-S-8 answered | Not started |
 | 5 | SDK and JSON verification | Engine and encoding stable | Not started |
 | 6 | Rule Studio | SDK stable | Not started |

@@ -31,11 +31,12 @@ All of these remain OPEN. Recovered partial information that bears on them is in
 | Q-V2-1 | What are the names and exact definitions of the nine operators? |
 | Q-V2-2 | How do the nine relate to the seven V1 operators? If any are shared, do they behave identically? |
 | Q-V2-3 | What determines the total distributed: the payer's whole balance, a fixed amount, or something else? |
-| Q-V2-4 | For non-final recipients, is the minimum added to the pipeline result, or a lower bound on it? Is a zero remainder allowed? What happens if the minimums cannot all be met? |
+| Q-V2-4 | For each recipient, including the final one, how does the guaranteed minimum combine with the calculated amount: is it added to it, a lower bound on it, or something else? Is a zero remainder allowed? What happens if the minimums cannot all be met? |
 | Q-V2-5 | What can a condition test, and when is it evaluated? If it fails, is the recipient's minimum still paid, and where does the unpaid amount go? Can the final recipient be conditional? |
 | Q-V2-6 | What does V1 compatibility mean? See the options below. |
 | Q-V2-7 | Do steps execute sequentially, as in V1? In what order are recipients evaluated, and can one pipeline see an earlier recipient's result? Is rounding always floor? |
 | Q-V2-8 | Does V2 use exactly one mint? |
+| Q-V2-9 | What are the step limits: the maximum, and any minimum, for each recipient and for a whole rule? Can the final recipient have steps? |
 
 ### Q-V2-6: possible meanings of compatibility
 
