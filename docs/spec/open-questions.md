@@ -24,6 +24,8 @@ DD decisions are new, approved by the project owner during Phase 0. See [v1.md](
 
 ## Blocking: V2
 
+All of these remain OPEN. Recovered partial information that bears on them is in [v2-recovery.md](v2-recovery.md).
+
 | ID | Question |
 |---|---|
 | Q-V2-1 | What are the names and exact definitions of the nine operators? |

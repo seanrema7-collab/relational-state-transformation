@@ -24,6 +24,7 @@ The proofs are about the Lean model. The Rust engine is linked to it by testing,
 |---|---|
 | [spec/v1.md](spec/v1.md) | V1: state transition, pipeline and the seven operator definitions |
 | [spec/v2.md](spec/v2.md) | V2: one payer, 2–8 recipients, nine operators |
+| [spec/v2-recovery.md](spec/v2-recovery.md) | V2: partial historical material, and every remaining unknown |
 | [spec/v1-errors.md](spec/v1-errors.md) | V1 error identifiers, codes and compatibility rules |
 | [spec/shared-rules.md](spec/shared-rules.md) | Arithmetic, determinism and conservation rules for both versions |
 | [spec/open-questions.md](spec/open-questions.md) | Every missing specification, and what it blocks |
