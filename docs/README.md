@@ -1,11 +1,30 @@
 # RST documentation
 
-Phase 0: specification only. This repository contains no RST implementation, tests or proofs yet.
+## Current status
+
+| Part | Location | Status |
+|---|---|---|
+| Specification | `docs/` | V1 mathematics complete. V2 and settlement have open questions |
+| V1 Rust engine | [`crates/rst-core`](../crates/rst-core) | Implemented and tested (Phase 1, accepted) |
+| V1 test vectors | [`tests/vectors/v1`](../tests/vectors/v1/README.md) | 334 inputs with expected results |
+| V1 Lean model and proofs | [`formal/`](../formal/README.md) | Proved and audited (Phase 2, accepted) |
+| Lean and Rust comparison | [`formal/comparison`](../formal/comparison/REPORT.md) | No mismatches in the cases tested |
+| V2, command-line tool, SDK, Rule Studio, Solana settlement | | Not started |
+
+The Rust engine and the Lean model are separate things:
+
+- **The Rust engine** is the implementation that other components will use. It checks its inputs and calculates a result. It does not move tokens.
+- **The Lean model** is a mathematical description used for proofs. It is not used to run RST.
+
+The proofs are about the Lean model. The Rust engine is linked to it by testing, which is evidence and not proof, so **the Rust engine is not formally verified**.
+
+## Documents
 
 | Document | Contents |
 |---|---|
 | [spec/v1.md](spec/v1.md) | V1: state transition, pipeline and the seven operator definitions |
 | [spec/v2.md](spec/v2.md) | V2: one payer, 2–8 recipients, nine operators |
+| [spec/v1-errors.md](spec/v1-errors.md) | V1 error identifiers, codes and compatibility rules |
 | [spec/shared-rules.md](spec/shared-rules.md) | Arithmetic, determinism and conservation rules for both versions |
 | [spec/open-questions.md](spec/open-questions.md) | Every missing specification, and what it blocks |
 | [architecture.md](architecture.md) | Components, boundaries and roadmap |

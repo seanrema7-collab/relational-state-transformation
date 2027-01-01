@@ -48,7 +48,27 @@ The account owner keeps the tokens they moved and also receives a larger share. 
 
 Anyone can also send tokens *to* B or C to shift the result.
 
-DERIVED limit: changing `b` or `c` by `x` base units changes `q` by at most `x`. The total debit `d` is never affected.
+#### Limit on the effect (O1)
+
+DERIVED, and formally proved for the V1 mathematical model in [Sensitivity.lean](../formal/RstV1/Sensitivity.lean):
+
+- Changing B's opening balance alone by `x` changes the final `q` by at most `|x|` (`run_sensitivity_b`).
+- Changing C's opening balance alone by `x` changes the final `q` by at most `|x|` (`run_sensitivity_c`).
+
+This holds for every valid rule, with operators in any order and repeated any number of times within the eight-step limit. The debit `d`, the rule and the other balances are the same in both cases.
+
+The limit on `scale` (`p ≤ 10000`) is essential. With `scale(20000)`, which is invalid, raising B's balance by 1 can change `q` by 2.
+
+O1 **does not**:
+
+- show that a balance change is safe or harmless. The full amount `|x|` can be reached, and `complement` can reverse the direction
+- prevent anyone from changing a recipient's balance
+- guarantee that execution is accepted. For example, a larger balance can push the total above `u64::MAX`, which is rejected
+- cover changes to both balances at once
+
+**O1 is proved, not enforced.** It describes how the calculation behaves. No part of RST checks for a changed balance or blocks one, so the protection below is still needed. For the Rust engine, the bound rests on testing against the Lean model, not on a proof about the Rust code.
+
+#### Protection
 
 OPEN: the protection to use (Q-S-6, Q-S-8). Possible controls are limits on `q`, or requiring the opening balances to match values A approved. Exact matching would also let anyone block a transaction by sending a tiny amount to B or C.
 
