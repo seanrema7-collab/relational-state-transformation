@@ -8,23 +8,34 @@ Labels in this document:
 |---|---|
 | **CONFIRMED** | Explicitly recovered historical information |
 | **PARTIAL** | Recovered, but without a complete formal definition. Must not be implemented or treated as a rule |
-| **OPEN** | Not recovered |
+| **OPEN** | Not recovered, or not established by the recovered wording |
 | **DERIVED** | Follows by arithmetic from recovered numbers. The reasoning is given |
 
 Confirmed V2 statements from before this recovery are in [v2.md](v2.md). `Q-` references point to [open-questions.md](open-questions.md).
 
 ## 1. Recovered design information
 
-All rows are CONFIRMED.
+The wording of each statement is as recovered. The labels were set by the project owner's review of the evidence, except R-6, which is explained below.
 
-| ID | Recovered statement | Already in v2.md |
-|---|---|---|
-| R-1 | V2 supports one payer distributing a single asset to between 2 and 8 recipients. | V2-1, except "a single asset" |
-| R-2 | V2 has nine operators. | V2-2 |
-| R-3 | Each non-final recipient can have an ordered sequence of up to eight steps. | V2-3, except "ordered" |
-| R-4 | V2 includes conditional payouts, guaranteed minimums and automatic remainder allocation. | V2-5, V2-6, V2-7 |
-| R-5 | Minimums are reserved before the remaining amount is distributed. | New |
-| R-6 | The final recipient receives its guaranteed minimum plus the remaining undistributed amount after preceding recipient calculations. | V2-8, with more detail |
+| ID | Recovered statement | Label | Related in v2.md |
+|---|---|---|---|
+| R-1 | V2 supports one payer distributing a single asset to between 2 and 8 recipients. | CONFIRMED | V2-1 |
+| R-2 | V2 has nine operators. | CONFIRMED | V2-2 |
+| R-3 | Each non-final recipient can have an ordered sequence of up to eight steps. | OPEN | V2-3, V2-4 |
+| R-4 | V2 includes conditional payouts, guaranteed minimums and automatic remainder allocation. | CONFIRMED that these features exist. How they work is OPEN | V2-5, V2-6, V2-7 |
+| R-5 | Minimums are reserved before the remaining amount is distributed. | PARTIAL | None |
+| R-6 | The final recipient receives its guaranteed minimum plus the remaining undistributed amount after preceding recipient calculations. | PARTIAL | V2-8 |
+
+Why some statements are not CONFIRMED:
+
+- **R-3, number of steps:** the recovered notes establish up to eight recipients and nine operators. They do not independently establish eight steps for each non-final recipient. OPEN until the original wording is found.
+- **R-3, ordered steps:** V1's ordered-pipeline semantics must not be transferred to V2. The original V2 execution model is OPEN.
+- **R-5:** the example in section 2 is consistent with reserving minimums first, but one example does not establish a general algorithm. PARTIAL until original material confirms it.
+- **R-6:** it is not among the statements the owner listed as supported by the recovered notes, and the only recovered example contradicts it.
+
+### Conflict with v2.md
+
+[v2.md](v2.md) marks three related statements CONFIRMED: V2-3 (up to eight steps for each recipient except the final one), V2-4 (at most 56 steps) and V2-8 (the final recipient's allocation). They come from the owner's V2 clarification during Phase 0, not from recovered historical wording. Whether to relabel them is for the owner to decide. **Until then, the more cautious label in this document applies, and V2-4 is treated as OPEN together with V2-3.**
 
 ## 2. Recovered numerical example
 
@@ -60,7 +71,7 @@ PARTIAL. Recorded exactly as recovered:
 
 ### The example is inconsistent
 
-**It must not be used as a test vector or as evidence for D's allocation until this is resolved.**
+**Neither 17 nor 20 may be used in an official V2 test vector, and the example is not evidence for D's allocation, until the original explanation is recovered.**
 
 DERIVED, from the example's own numbers:
 
@@ -110,9 +121,9 @@ All rows are OPEN.
 | ID | Unknown | Question |
 |---|---|---|
 | U-7 | What determines the total distributed | Q-V2-3 |
-| U-8 | Exact minimum-reservation rules, including whether the minimum is always added to the calculated amount | Q-V2-4 |
+| U-8 | Exact minimum-reservation rules, including whether minimums are always reserved first and whether the minimum is always added to the calculated amount | Q-V2-4 |
 | U-9 | Validation rules for minimums, and what happens when they cannot all be met | Q-V2-4 |
-| U-10 | Final-recipient edge cases, including a remainder of zero | Q-V2-4 |
+| U-10 | The final recipient's exact allocation rule and its edge cases, including a remainder of zero | Q-V2-4 |
 | U-11 | Why the recovered example gives D 3 and a total of 17 | Q-V2-4 |
 
 ### Conditions
@@ -132,6 +143,8 @@ All rows are OPEN.
 | U-17 | Whether a non-final recipient can have no steps | Q-V2-7 |
 | U-18 | Rounding rules | Q-V2-7 |
 | U-19 | Validation order and error codes | Q-N-4 |
+| U-23 | The maximum number of steps for each recipient and for a whole rule | Not yet listed |
+| U-24 | The execution model: whether a recipient's steps are ordered, and whether they run in sequence | Q-V2-7 |
 
 ### Scope
 
@@ -146,3 +159,5 @@ V2 authorization and settlement are also OPEN, and are listed under [Blocking: s
 ## 4. Rule for using this document
 
 CONFIRMED by the project owner: PARTIAL information must not be silently promoted into a confirmed mathematical specification, and OPEN questions must not be resolved by assumption. Work on Q-V2-1 continues only once the original nine definitions are recovered, or the owner explicitly decides to design them as new specifications.
+
+The next step is to recover the original conversation about Share, Scale and D's allocation. The aim is the original semantics, not a plausible reconstruction.
