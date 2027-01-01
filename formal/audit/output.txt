@@ -1,0 +1,159 @@
+
+RstV1.Spec
+  RstV1.ValidRule.nonempty: none
+  RstV1.ValidRule.atMostEight: none
+  RstV1.ValidRule.parameters: none
+  RstV1.ValidState.a_nonneg: none
+  RstV1.ValidState.b_nonneg: none
+  RstV1.ValidState.c_nonneg: none
+  RstV1.ValidState.total_le: none
+  RstV1.ValidDebit.pos: none
+  RstV1.ValidDebit.le_balance: none
+
+RstV1.Arithmetic
+  RstV1.monus_eq_ite: propext, Classical.choice, Quot.sound
+  RstV1.monus_eq_sub: propext, Classical.choice, Quot.sound
+  RstV1.monus_eq_zero: propext, Classical.choice, Quot.sound
+  RstV1.monus_nonneg: propext, Classical.choice, Quot.sound
+  RstV1.monus_le: propext, Classical.choice, Quot.sound
+  RstV1.monus_le_iff: propext, Classical.choice, Quot.sound
+  RstV1.monus_natCast: propext, Classical.choice, Quot.sound
+  RstV1.monus_ne_sub: none
+  RstV1.mul_floorDiv_le: propext
+  RstV1.lt_mul_floorDiv_add_one: propext
+  RstV1.floorDiv_eq_iff: propext, Classical.choice, Quot.sound
+  RstV1.scale_floor_iff: propext, Classical.choice, Quot.sound
+  RstV1.floorDiv_nonneg: propext
+  RstV1.floorDiv_natCast: propext
+  RstV1.floorDiv_rounds_down: none
+
+RstV1.Operators
+  RstV1.scale_le: propext, Classical.choice, Quot.sound
+  RstV1.scale_bounds: propext, Classical.choice, Quot.sound
+  RstV1.fillTo_bounds: propext, Classical.choice, Quot.sound
+  RstV1.cap_bounds: propext, Classical.choice, Quot.sound
+  RstV1.floor_bounds: propext, Classical.choice, Quot.sound
+  RstV1.subtract_bounds: propext, Classical.choice, Quot.sound
+  RstV1.complement_bounds: propext, Classical.choice, Quot.sound
+  RstV1.reserveC_bounds: propext, Classical.choice, Quot.sound
+  RstV1.apply_bounds: propext, Classical.choice, Quot.sound
+  RstV1.fillTo_limits_b: propext, Classical.choice, Quot.sound
+  RstV1.reserveC_protects_c: propext, Classical.choice, Quot.sound
+  RstV1.apply_le_of_not_floor_or_complement: propext, Classical.choice, Quot.sound
+  RstV1.apply_zero: propext, Classical.choice, Quot.sound
+
+RstV1.Pipeline
+  RstV1.runFrom_bounds: propext, Classical.choice, Quot.sound
+  RstV1.traceFrom_bounds: propext, Classical.choice, Quot.sound
+  RstV1.trace_bounds: propext, Classical.choice, Quot.sound
+  RstV1.run_bounds: propext, Classical.choice, Quot.sound
+  RstV1.traceFrom_getLast?: propext
+  RstV1.trace_getLast?: propext
+  RstV1.traceFrom_length: propext
+  RstV1.trace_length: propext
+  RstV1.runFrom_append: none
+  RstV1.complement_complement: propext, Classical.choice, Quot.sound
+  RstV1.run_complement_complement: propext, Classical.choice, Quot.sound
+  RstV1.run_zero: propext, Classical.choice, Quot.sound
+
+RstV1.Transition
+  RstV1.transition_total: propext, Classical.choice, Quot.sound
+  RstV1.transform_total: propext, Classical.choice, Quot.sound
+  RstV1.transform_nonneg: propext, Classical.choice, Quot.sound
+  RstV1.transform_bounds: propext, Classical.choice, Quot.sound
+  RstV1.transform_validState: propext, Classical.choice, Quot.sound
+  RstV1.transform_zero: propext, Classical.choice, Quot.sound
+
+RstV1.Examples
+  RstV1.Examples.worked_example: none
+  RstV1.Examples.ordering_example: none
+  RstV1.Examples.order_matters: propext, Quot.sound
+  RstV1.Examples.repeated_scale_differs: none
+  RstV1.Examples.reserveC_can_be_undone: none
+  RstV1.Examples.fillTo_can_be_undone: none
+  RstV1.Examples.scale_bound_is_needed: none
+  RstV1.Examples.debit_bound_is_needed: none
+  RstV1.Examples.total_bound_is_needed: none
+
+RstV1.Refinement
+  RstV1.Engine.ValidInput.denotes: propext, Classical.choice
+  RstV1.Engine.ValidInput.rule: propext, Classical.choice
+  RstV1.Engine.ValidInput.state: propext, Classical.choice
+  RstV1.Engine.ValidInput.debit: propext, Classical.choice
+  RstV1.Engine.val_nonneg: none
+  RstV1.Engine.val_le_u64Max: propext, Classical.choice, Quot.sound
+  RstV1.Engine.val_inj: propext
+  RstV1.Engine.val_lt: propext, Classical.choice, Quot.sound
+  RstV1.Engine.checkedAdd_some: propext, Classical.choice, Quot.sound
+  RstV1.Engine.checkedAdd_none: propext, Classical.choice, Quot.sound
+  RstV1.Engine.checkedSub_some: propext, Classical.choice, Quot.sound
+  RstV1.Engine.val_saturatingSub: propext, Classical.choice, Quot.sound
+  RstV1.Engine.val_minU64: propext, Classical.choice, Quot.sound
+  RstV1.Engine.val_maxU64: propext, Classical.choice, Quot.sound
+  RstV1.Engine.toNat_widen: propext, Classical.choice, Quot.sound
+  RstV1.Engine.scale_product_fits: propext, Classical.choice, Quot.sound
+  RstV1.Engine.scale_product_exact: propext, Classical.choice, Quot.sound
+  RstV1.Engine.scale_exact: propext, Classical.choice, Quot.sound
+  RstV1.Engine.apply_exact: propext, Classical.choice, Quot.sound
+  RstV1.Engine.runSteps_exact: propext, Classical.choice, Quot.sound
+  RstV1.Engine.total_some: propext, Classical.choice, Quot.sound
+  RstV1.Engine.total_none: propext, Classical.choice, Quot.sound
+  RstV1.Engine.validateDebit_ok: propext, Classical.choice, Quot.sound
+  RstV1.Engine.transition_exact: propext, Classical.choice, Quot.sound
+  RstV1.Engine.fromStep_ok: propext, Classical.choice, Quot.sound
+  RstV1.Engine.fromStep_fault: propext, Classical.choice, Quot.sound
+  RstV1.Engine.wellFormed_or_fault: propext, Classical.choice, Quot.sound
+  RstV1.Engine.checkSteps_ok: propext, Classical.choice, Quot.sound
+  RstV1.Engine.checkSteps_fault: propext, Classical.choice, Quot.sound
+  RstV1.Engine.denotes_length: propext, Classical.choice
+  RstV1.Engine.validate_ok: propext, Classical.choice, Quot.sound
+  RstV1.Engine.validate_error: propext, Classical.choice, Quot.sound
+  RstV1.Engine.wellFormed_or_first_fault: propext, Classical.choice, Quot.sound
+  RstV1.Engine.ruleOk_or_rejects: propext, Classical.choice, Quot.sound
+  RstV1.Engine.execute_exact: propext, Classical.choice, Quot.sound
+  RstV1.Engine.execute_error: propext, Classical.choice, Quot.sound
+  RstV1.Engine.valid_or_rejects: propext, Classical.choice, Quot.sound
+  RstV1.Engine.execute_error_iff: propext, Classical.choice, Quot.sound
+  RstV1.Engine.execute_ok_iff: propext, Classical.choice, Quot.sound
+  RstV1.Engine.not_internal_of_rejects: propext, Classical.choice
+  RstV1.Engine.execute_not_internal: propext, Classical.choice, Quot.sound
+  RstV1.Engine.new_steps: propext, Classical.choice, Quot.sound
+  RstV1.Engine.new_error_iff: propext, Classical.choice, Quot.sound
+  RstV1.Engine.transform_exact: propext, Classical.choice, Quot.sound
+  RstV1.Engine.transform_error_iff: propext, Classical.choice, Quot.sound
+  RstV1.Engine.execute_trace_length: propext, Classical.choice, Quot.sound
+
+RstV1.EngineExamples
+  RstV1.Engine.Examples.worked_example: propext, Classical.choice
+  RstV1.Engine.Examples.ordering_example: propext, Classical.choice
+  RstV1.Engine.Examples.worked_example_valid: propext, Classical.choice, Quot.sound
+  RstV1.Engine.Examples.all_operators: propext, Classical.choice
+  RstV1.Engine.Examples.steps_are_not_removed: propext, Classical.choice
+  RstV1.Engine.Examples.opening_balances_are_used: propext, Classical.choice
+  RstV1.Engine.Examples.largest_scale: propext, Classical.choice
+  RstV1.Engine.Examples.no_steps: propext, Classical.choice
+  RstV1.Engine.Examples.nine_steps: propext, Classical.choice
+  RstV1.Engine.Examples.eight_steps_are_accepted: propext, Classical.choice
+  RstV1.Engine.Examples.missing_parameter: propext, Classical.choice
+  RstV1.Engine.Examples.complement_with_parameter: propext, Classical.choice
+  RstV1.Engine.Examples.scale_above_bound: propext, Classical.choice
+  RstV1.Engine.Examples.no_repair: propext, Classical.choice
+  RstV1.Engine.Examples.sum_overflow: propext, Classical.choice
+  RstV1.Engine.Examples.largest_sum_is_accepted: propext, Classical.choice
+  RstV1.Engine.Examples.zero_debit: propext, Classical.choice
+  RstV1.Engine.Examples.excess_debit: propext, Classical.choice
+  RstV1.Engine.Examples.whole_balance_is_accepted: propext, Classical.choice
+  RstV1.Engine.Examples.precedence: propext, Classical.choice
+  RstV1.Engine.Examples.first_invalid_step: propext, Classical.choice
+  RstV1.Engine.Examples.corrupted_length: propext, Classical.choice
+  RstV1.Engine.Examples.corrupted_parameter: propext, Classical.choice
+  RstV1.Engine.Examples.allocation_check_works: propext, Classical.choice
+  RstV1.Engine.Examples.underflow_checks_work: propext, Classical.choice
+  RstV1.Engine.Examples.overflow_checks_work: propext, Classical.choice
+  RstV1.Engine.Examples.conservation_check_works: propext, Classical.choice
+
+Lean 4.37.1
+theorems: 137
+declarations checked, including generated ones: 1023
+axioms used: propext, Classical.choice, Quot.sound
+problems: 0

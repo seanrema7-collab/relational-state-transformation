@@ -17,7 +17,7 @@ Lean 4 formalisation of the V1 mathematics in [docs/spec/v1.md](../docs/spec/v1.
 | `RstV1/EngineExamples.lean` | Engine results for valid, invalid and corrupted input | Proved |
 | `CatalogueCheck.lean` | Compares the model's errors with `docs/spec/v1-errors.json` | Test, passes |
 | `CompareRunner.lean`, `comparison/` | Compares the engine model with the Rust engine, including the shared vectors | Test, passes |
-| `Audit.lean` | Axioms used by every theorem | Planned |
+| `audit/` | Axioms used by every theorem, with a [reproducible procedure](audit/README.md) | Passes |
 
 ## Main theorems
 
