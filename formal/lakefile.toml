@@ -1,0 +1,6 @@
+name = "rst-v1-formal"
+version = "0.1.0"
+defaultTargets = ["RstV1"]
+
+[[lean_lib]]
+name = "RstV1"
