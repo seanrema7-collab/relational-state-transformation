@@ -55,7 +55,7 @@ For V1, the Lean model and the Rust engine have been run on the same test inputs
 
 ## Solana limits
 
-V2 allows 56 steps and nine participants. Transaction size, account count and compute limits must be measured against the largest rule before the encoding is fixed. OPEN until the operators and their operands are defined.
+V2 has up to nine participants: one payer and eight recipients. Its maximum number of steps is OPEN. Transaction size, account count and compute limits must be measured against the largest rule before the encoding is fixed. OPEN until the operators, their operands and the step limits are defined.
 
 ## Directory structure
 

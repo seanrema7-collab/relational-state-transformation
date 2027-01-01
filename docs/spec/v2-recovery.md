@@ -33,9 +33,9 @@ Why some statements are not CONFIRMED:
 - **R-5:** the example in section 2 is consistent with reserving minimums first, but one example does not establish a general algorithm. PARTIAL until original material confirms it.
 - **R-6:** it is not among the statements the owner listed as supported by the recovered notes, and the only recovered example contradicts it.
 
-### Conflict with v2.md
+### Related statements in v2.md
 
-[v2.md](v2.md) marks three related statements CONFIRMED: V2-3 (up to eight steps for each recipient except the final one), V2-4 (at most 56 steps) and V2-8 (the final recipient's allocation). They come from the owner's V2 clarification during Phase 0, not from recovered historical wording. Whether to relabel them is for the owner to decide. **Until then, the more cautious label in this document applies, and V2-4 is treated as OPEN together with V2-3.**
+V2-3 (up to eight steps for each recipient except the final one), V2-4 (at most 56 steps) and V2-8 (the final recipient's allocation) come from the owner's V2 clarification during Phase 0, not from recovered historical wording. The owner has reclassified V2-3 and V2-4 as OPEN and V2-8 as PARTIAL, which matches the labels here. See [v2.md](v2.md#recorded-but-not-confirmed).
 
 ## 2. Recovered numerical example
 
