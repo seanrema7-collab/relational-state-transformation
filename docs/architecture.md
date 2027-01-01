@@ -83,10 +83,10 @@ CONFIRMED: Phase 1 must not start until the mathematical specification is suffic
 | Phase | Work | Entry condition |
 |---|---|---|
 | 0 | Specification | In progress |
-| 1 | V1 engine, all seven operators, V1 test vectors | All open Q-V1 questions answered, and specification approved |
+| 1 | V1 engine, all seven operators, V1 test vectors | V1 specification complete; explicit approval still required |
 | 2 | V2 engine, nine operators, compatibility tests | Q-V2-1 to Q-V2-8 answered |
 | 3 | Lean model and proofs | V1 definitions; V2 definitions for V2 proofs |
-| 4 | Solana settlement | Q-S-1 to Q-S-5 answered |
+| 4 | Solana settlement | Q-S-1 to Q-S-8 answered |
 | 5 | SDK and JSON verification | Engine and encoding stable |
 | 6 | Rule Studio | SDK stable |
 | 7 | Independent audit and release preparation | All components complete |

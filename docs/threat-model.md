@@ -1,6 +1,6 @@
 # Threat model
 
-Initial version. Labels are defined in [README.md](README.md). Every control here is PROPOSED unless marked otherwise, and the settlement design it depends on is OPEN (Q-S-1 to Q-S-5 in [spec/open-questions.md](spec/open-questions.md)).
+Initial version. Labels are defined in [README.md](README.md). Every control here is PROPOSED unless marked otherwise, and the settlement design it depends on is OPEN (Q-S-1 to Q-S-8 in [spec/open-questions.md](spec/open-questions.md)).
 
 ## What must be protected
 
@@ -24,14 +24,33 @@ Initial version. Labels are defined in [README.md](README.md). Every control her
 
 | Risk | Control |
 |---|---|
-| Debit without permission | Check the required authority for every debited account |
+| Debit without permission | CONFIRMED for V1: A authorizes the exact debit, ordered rule, accounts, mint and settlement program. PROPOSED for V2: check the required authority for every debited account |
 | Substituted accounts | Check owner, mint and expected address |
-| Same account used in two roles | Reject, unless the specification allows it |
-| Balances change between preview and execution | Recalculate on-chain; let the signer set limits on the outcome |
-| Replay | Expiry and single-use identifiers where rules are signed separately from transactions |
+| Same account used in two roles | CONFIRMED for V1: reject. Compare account addresses, not owners, because one owner may control several accounts. PROPOSED for V2: reject, unless the specification allows it |
+| Balances change between preview and execution | Recalculate on-chain. Further protection is OPEN (Q-S-6, Q-S-8); see below |
+| Replay, especially under delegation | OPEN (Q-S-7). PROPOSED: expiry and single-use identifiers where rules are signed separately from transactions |
 | Token-2022 transfer fees or hooks break conservation | Exclude until Q-S-4 is answered |
 | Malicious token program | Accept only known program IDs |
 | Upgrade key compromise | Multisig and verifiable builds |
+
+### Recipient balance changes
+
+DERIVED: `fillTo` reads B's opening balance and `reserveC` reads C's. Whoever controls those accounts can change the result by moving tokens out just before execution. With `a = 60` and `d = 15`:
+
+| Rule | Opening `b`, `c` | `q` | C receives |
+|---|---|---|---|
+| `fillTo(35)` | 30, 10 | 5 | 10 |
+| `fillTo(35)`, after B moves out 30 | 0, 10 | 15 | 0 |
+| `reserveC(20)` | 30, 10 | 5 | 10 |
+| `reserveC(20)`, after C moves out 10 | 30, 0 | 0 | 15 |
+
+The account owner keeps the tokens they moved and also receives a larger share. A's authorization under DD-4 is still respected, because it does not cover B's and C's opening balances.
+
+Anyone can also send tokens *to* B or C to shift the result.
+
+DERIVED limit: changing `b` or `c` by `x` base units changes `q` by at most `x`. The total debit `d` is never affected.
+
+OPEN: the protection to use (Q-S-6, Q-S-8). Possible controls are limits on `q`, or requiring the opening balances to match values A approved. Exact matching would also let anyone block a transaction by sending a tiny amount to B or C.
 
 ## Interface risks
 
@@ -39,6 +58,7 @@ Initial version. Labels are defined in [README.md](README.md). Every control her
 |---|---|
 | Rule Studio shows something different from what is signed | Show the decoded rule and resulting amounts before signing |
 | JavaScript loses precision on large amounts | Decimal strings in JSON, `bigint` in code |
+| A rule author expects `fillTo` or `reserveC` to guarantee a final balance | PROPOSED: warn when a later `floor` or `complement` can undo it, or when the target cannot be reached |
 | A JSON file is mistaken for proof of settlement | State clearly that it verifies the calculation only |
 
 ## Before mainnet

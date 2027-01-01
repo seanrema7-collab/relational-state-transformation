@@ -20,7 +20,7 @@ Floor rounding is CONFIRMED for V1. For V2 it is OPEN (Q-V2-7).
 ## Derived
 
 - **Saturating operations are not underflows.** An operation defined as saturating, such as `⊖` in V1, has a defined result, so it does not conflict with checked arithmetic.
-- **The order of checks is part of the specification.** If an input fails more than one check, the error is deterministic only if the order is fixed. The order itself is OPEN (Q-N-4).
+- **The order of checks is part of the specification.** If an input fails more than one check, the error is deterministic only if the order is fixed. The order is CONFIRMED for V1 (DD-8 in [v1.md](v1.md#approved-design-decisions)) and OPEN for V2 (Q-N-4).
 - **No floating point** in the calculation of any amount.
 - **Same inputs, same outputs.** The engine cannot read a clock, random source, network or account itself. Anything that affects a result must be an explicit input.
 - **Rounding cannot destroy value.** When division rounds down, the leftover base units must still belong to a defined balance, or conservation fails. In V2 they reach the final recipient through the remainder. In V1 they stay within the debit `d`, which is shared exactly between B and C: see [v1.md, section 4](v1.md#4-pipeline).

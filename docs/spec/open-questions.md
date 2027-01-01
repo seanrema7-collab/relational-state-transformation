@@ -4,28 +4,23 @@ Each item is missing from the confirmed specification. Labels are defined in [..
 
 The quickest way to close most of these is to supply existing RST material: V1 source code, a written specification, example rules, or recorded inputs and outputs.
 
-## Blocking: V1
+## V1
 
-The V1 state transition, pipeline and seven operator definitions are CONFIRMED: see [v1.md](v1.md). These boundary and failure questions remain OPEN.
+No V1 question blocks the mathematical engine. IDs are kept so that earlier references still work.
 
-| ID | Question | Already settled |
-|---|---|---|
-| Q-V1-1 | Must A, B and C be three distinct token accounts? | Names and roles of A, B and C |
-| Q-V1-5 | May an operator appear more than once? Is any ordering forbidden? | A pipeline has 1–8 steps, so an empty one is invalid; order is significant |
-| Q-V1-6 | What range and integer type does each operator's `p` have? In particular, does `scale` accept `p > 10000`? Are invalid parameters rejected when the rule is created, or when it runs? | `⊖` gives zero instead of an error; other overflow and underflow return an error |
-| Q-V1-7 | How is `d` supplied: an exact amount A signs, a value fixed in the rule, or an amount up to a limit A approved? | A authorizes `d`; the pipeline starts from `d` and does not calculate it |
-| Q-V1-8 | If `q` exceeds `d`, is it rejected or limited to `d`? Is a value above `d` allowed midway if the final `q` is valid? (PROPOSED, preferred: reject an out-of-range `q`. Not confirmed.) | The pipeline generates `q`; only `scale` with `p > 10000` can exceed `d` |
-| Q-V1-9 | Is `d = 0` an error, or a valid transition that changes nothing? (PROPOSED: keep rejecting it, unless original V1 accepted it.) | The confirmed constraint `0 < d ≤ a` applies until this is answered |
+| ID | Question | Answer | Source |
+|---|---|---|---|
+| Q-V1-1 | Wallet names, roles and distinctness | A, B and C are distinct token accounts of one mint; owners may be the same | Roles recovered; distinctness DD-1 |
+| Q-V1-2 | Definitions of the seven operators | [v1.md, section 3](v1.md#3-operators) | Recovered |
+| Q-V1-3 | Initial value and step semantics | `q₀ = d`; each step reads the current `q` and the opening `b` and `c` | Recovered |
+| Q-V1-4 | Rounding and remainder | `scale` rounds down; C receives `d − q` | Recovered |
+| Q-V1-5 | Length, repetition and ordering | 1–8 steps; repetition and any order allowed | Length recovered; rest DD-2 |
+| Q-V1-6 | Parameter bounds and when they are checked | [v1.md, section 3](v1.md#3-operators); checked at creation and execution | DD-3, DD-7 |
+| Q-V1-7 | How `d` is authorized | A authorizes the exact `d` and the complete execution context | DD-4 |
+| Q-V1-8 | Out-of-range `q` | Rejected at any step | DD-5 |
+| Q-V1-9 | Zero debit | Rejected | DD-6 |
 
-### Resolved
-
-IDs are kept so that earlier references still work.
-
-| ID | Question | Answer |
-|---|---|---|
-| Q-V1-2 | Definitions of the seven operators | [v1.md, section 3](v1.md#3-operators) |
-| Q-V1-3 | Initial value and step semantics | `q₀ = d`; each step reads the current `q` and the opening `b` and `c` |
-| Q-V1-4 | Rounding and remainder | `scale` rounds down; C receives `d − q` |
+DD decisions are new, approved by the project owner during Phase 0. See [v1.md](v1.md#approved-design-decisions).
 
 ## Blocking: V2
 
@@ -55,10 +50,13 @@ These do not block the mathematical engine.
 | ID | Question |
 |---|---|
 | Q-S-1 | Is there an existing V1 program or deployment whose accounts or instruction formats must be preserved? |
-| Q-S-2 | Who must sign: every debited wallet, the rule's creator, or a delegate? |
+| Q-S-2 | Who must sign for V2? (Settled for V1: A authorizes the debit and its context, DD-4. Delegation is Q-S-7.) |
 | Q-S-3 | Do tokens move directly between user accounts, or through accounts the program controls? |
 | Q-S-4 | Does "SPL token" mean the original Token program only, or Token-2022 as well? |
 | Q-S-5 | Are rules stored on-chain, or supplied with each transaction? |
+| Q-S-6 | Should limits on the acceptable result, `q_min` and `q_max`, be mandatory, optional or configurable? |
+| Q-S-7 | How are authorization and replay protection handled for delegated execution? |
+| Q-S-8 | How are users protected if recipient balances change between preview and execution? See [threat-model.md](../threat-model.md#recipient-balance-changes). |
 
 ## Not blocking
 
@@ -67,4 +65,4 @@ These do not block the mathematical engine.
 | Q-N-1 | Is there an existing JSON format to preserve? |
 | Q-N-2 | Which properties matter most for Lean proofs, beyond conservation? |
 | Q-N-3 | What license should the repository use? |
-| Q-N-4 | What are the error codes, and in what order are checks made when more than one would fail? |
+| Q-N-4 | What are the error codes? If several steps have invalid parameters, which is reported? What validation order does V2 use? (Settled for V1: the order of the five main checks, DD-8.) |

@@ -31,4 +31,6 @@ The confirmed statements come from the project owner's project brief, the V1/V2 
 
 The **recovered V1 specification** contains the pipeline rules and the seven operator definitions. The project owner recovered it from earlier RST discussions and supplied it as the original specification. It is CONFIRMED on that basis.
 
+The **approved design decisions** (DD-1 to DD-8) are new decisions the project owner approved during Phase 0. They are CONFIRMED, but are not historical V1 specifications.
+
 No earlier RST source code, specification or test data was available when these documents were written.
