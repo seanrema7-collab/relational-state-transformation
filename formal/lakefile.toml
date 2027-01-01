@@ -1,0 +1,13 @@
+name = "rst-v1-formal"
+version = "0.1.0"
+defaultTargets = ["RstV1", "CatalogueCheck"]
+
+[[lean_lib]]
+name = "RstV1"
+
+[[lean_lib]]
+name = "CatalogueCheck"
+
+[[lean_exe]]
+name = "compare-runner"
+root = "CompareRunner"

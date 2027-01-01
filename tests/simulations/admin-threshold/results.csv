@@ -1,0 +1,160 @@
+administrator_accounts,dex_open_expected,dex_open_actual,dex_v2_open_expected,dex_v2_open_actual,treasury_configure_expected,treasury_configure_actual,treasury_execute_expected,treasury_execute_actual
+none,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A1+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A1-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A2+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A2-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A3+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A3-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+X1+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+X1-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+X2+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+X2-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A1+ A1+,rejected,error 7004,rejected,error 7004,rejected,error 6007,rejected,error 6007
+A1+ A1-,rejected,error 7004,rejected,error 7004,rejected,error 6007,rejected,error 6007
+A1+ A2+,accepted,accepted,accepted,accepted,accepted,accepted,accepted,accepted
+A1+ A2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1+ A3+,accepted,accepted,accepted,accepted,accepted,accepted,accepted,accepted
+A1+ A3-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1+ X1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1+ X1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1+ X2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1+ X2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1- A1+,rejected,error 7004,rejected,error 7004,rejected,error 6007,rejected,error 6007
+A1- A1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1- A2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1- A2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1- A3+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1- A3-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1- X1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1- X1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1- X2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1- X2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2+ A1+,accepted,accepted,accepted,accepted,accepted,accepted,accepted,accepted
+A2+ A1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2+ A2+,rejected,error 7004,rejected,error 7004,rejected,error 6007,rejected,error 6007
+A2+ A2-,rejected,error 7004,rejected,error 7004,rejected,error 6007,rejected,error 6007
+A2+ A3+,accepted,accepted,accepted,accepted,accepted,accepted,accepted,accepted
+A2+ A3-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2+ X1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2+ X1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2+ X2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2+ X2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2- A1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2- A1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2- A2+,rejected,error 7004,rejected,error 7004,rejected,error 6007,rejected,error 6007
+A2- A2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2- A3+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2- A3-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2- X1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2- X1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2- X2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A2- X2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3+ A1+,accepted,accepted,accepted,accepted,accepted,accepted,accepted,accepted
+A3+ A1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3+ A2+,accepted,accepted,accepted,accepted,accepted,accepted,accepted,accepted
+A3+ A2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3+ A3+,rejected,error 7004,rejected,error 7004,rejected,error 6007,rejected,error 6007
+A3+ A3-,rejected,error 7004,rejected,error 7004,rejected,error 6007,rejected,error 6007
+A3+ X1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3+ X1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3+ X2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3+ X2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3- A1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3- A1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3- A2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3- A2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3- A3+,rejected,error 7004,rejected,error 7004,rejected,error 6007,rejected,error 6007
+A3- A3-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3- X1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3- X1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3- X2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A3- X2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1+ A1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1+ A1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1+ A2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1+ A2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1+ A3+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1+ A3-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1+ X1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1+ X1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1+ X2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1+ X2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1- A1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1- A1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1- A2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1- A2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1- A3+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1- A3-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1- X1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1- X1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1- X2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X1- X2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2+ A1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2+ A1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2+ A2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2+ A2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2+ A3+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2+ A3-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2+ X1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2+ X1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2+ X2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2+ X2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2- A1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2- A1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2- A2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2- A2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2- A3+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2- A3-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2- X1+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2- X1-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2- X2+,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+X2- X2-,rejected,error 7004,rejected,error 7004,rejected,error 6006,rejected,error 6006
+A1+ A2+ A3+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A1+ A2+ A3-,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A1+ A2- A3+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A1+ A2- A3-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A1- A2+ A3+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A1- A2+ A3-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A1- A2- A3+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A1- A2- A3-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A1+ A3+ A2+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A1+ A3+ A2-,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A1+ A3- A2+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A1+ A3- A2-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A1- A3+ A2+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A1- A3+ A2-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A1- A3- A2+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A1- A3- A2-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A2+ A1+ A3+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A2+ A1+ A3-,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A2+ A1- A3+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A2+ A1- A3-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A2- A1+ A3+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A2- A1+ A3-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A2- A1- A3+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A2- A1- A3-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A2+ A3+ A1+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A2+ A3+ A1-,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A2+ A3- A1+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A2+ A3- A1-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A2- A3+ A1+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A2- A3+ A1-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A2- A3- A1+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A2- A3- A1-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A3+ A1+ A2+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A3+ A1+ A2-,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A3+ A1- A2+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A3+ A1- A2-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A3- A1+ A2+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A3- A1+ A2-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A3- A1- A2+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A3- A1- A2-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A3+ A2+ A1+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A3+ A2+ A1-,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A3+ A2- A1+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A3+ A2- A1-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A3- A2+ A1+,not predicted,error 7001,not predicted,error 7001,not predicted,error 6004,not predicted,error 6004
+A3- A2+ A1-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A3- A2- A1+,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004
+A3- A2- A1-,rejected,error 7001,rejected,error 7001,rejected,error 6004,rejected,error 6004

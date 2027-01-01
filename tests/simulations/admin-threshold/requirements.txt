@@ -1,0 +1,5 @@
+# solders 0.29.0 contains the LiteSVM simulator (solders.litesvm).
+# Do not install the separate PyPI package "litesvm": it is an empty placeholder.
+solders==0.29.0
+jsonalias==0.1.1
+typing-extensions==4.15.0
